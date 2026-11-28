@@ -51,16 +51,20 @@ const languageLinks = getLanguageSwitcherLinks(Astro.url.pathname)
     </ul>
     <ul class='social-nav' un-flex='~ row gap-1 justify-center'>
       {
-        socials.map((soc) => (
-          <li>
-            <a
-              href={soc.href}
-              target='_blank'
-              title={soc.name}
-              class={`icon i-mdi-${soc.name}`}
-            />
-          </li>
-        ))
+        socials.map((soc) => {
+          const isExternal = /^https?:\/\//.test(soc.href)
+          return (
+            <li>
+              <a
+                href={soc.href}
+                target={isExternal ? '_blank' : undefined}
+                rel={isExternal ? 'me noopener noreferrer' : undefined}
+                title={soc.name}
+                class={`icon i-mdi-${soc.name}`}
+              />
+            </li>
+          )
+        })
       }
     </ul>
     <ul

@@ -7,6 +7,7 @@ import ListSection from '~/components/ListSection.astro'
 import ListItem from '~/components/ListItem.astro'
 import { getHomepageCategorySelections } from '~/content/post-categories'
 import { DEFAULT_LANGUAGE, getPostPath } from '~/i18n'
+import { getPageAlternates } from '~/utils/seo'
 
 const allPosts = await getPosts({ language: DEFAULT_LANGUAGE })
 const posts = allPosts.slice(0, 5)
@@ -14,15 +15,16 @@ const homepageCategorySelections = getHomepageCategorySelections(
   allPosts,
   posts.map((post) => post.id)
 )
+const alternates = getPageAlternates('/', Astro.url.origin)
 
 const { translate: t } = Astro.locals
 ---
 
-<LayoutDefault>
+<LayoutDefault alternates={alternates}>
   <section contain-layout un-flex='~ col gap-7.5'>
     {
       posts.map((post) => (
-        <Post post={post}>
+        <Post post={post} headingLevel='h2'>
           <p class='line-clamp-4'>{getPostDescription(post)}</p>
         </Post>
       ))

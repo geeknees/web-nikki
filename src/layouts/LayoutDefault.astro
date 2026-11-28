@@ -1,6 +1,6 @@
 ---
 // ABOUTME: Provides the shared document shell and SEO metadata for every page.
-// ABOUTME: Centralizes crawler-visible title, favicon, social, and structured-data signals.
+// ABOUTME: Centralizes crawler-visible title, favicon, social, feed, and structured-data signals.
 import '~/styles/index.css'
 // https://sivan.github.io/heti
 import '~/styles/heti.min.css'
@@ -11,24 +11,37 @@ import { SEO } from 'astro-seo'
 import { getImage } from 'astro:assets'
 import {
   createArticleStructuredData,
+  createBreadcrumbStructuredData,
   createWebSiteStructuredData,
-  normalizeCanonicalUrl
+  normalizeCanonicalUrl,
+  toOpenGraphLocale,
+  type BreadcrumbItem
 } from '~/utils/seo'
-import { SITE_LANGUAGES, withBasePath } from '~/i18n'
+import {
+  DEFAULT_LANGUAGE,
+  SITE_LANGUAGES,
+  getLanguageFromLocale,
+  getLocalizedPath,
+  withBasePath
+} from '~/i18n'
 
 interface Props {
   title?: string
   desc?: string
   banner?: ImageMetadata
+  categories?: string[]
   keywords?: string[]
   noindex?: boolean
   publishedTime?: Date
+  wordCount?: number
   alternates?: Array<{ href: string; hreflang: string }>
+  breadcrumbs?: BreadcrumbItem[]
 }
 
 const props = Astro.props
 const themeConfig = Astro.locals.config
 const { header } = Astro.locals.config
+const currentLanguage = getLanguageFromLocale(themeConfig.locale)
 
 const pageTitle = props.title ?? themeConfig.title
 const title = props.title
@@ -55,24 +68,58 @@ const defaultAlternate = alternates.find(
 const linkAlternates = defaultAlternate
   ? [...alternates, { ...defaultAlternate, hreflang: 'x-default' }]
   : alternates
+
+const siteHomeUrl = new URL(
+  getLocalizedPath('/', currentLanguage),
+  Astro.url
+).toString()
+const searchUrl = new URL(
+  getLocalizedPath('/search/', currentLanguage),
+  Astro.url
+).toString()
+const feedHref =
+  currentLanguage === DEFAULT_LANGUAGE
+    ? withBasePath('/atom.xml')
+    : withBasePath(`/${currentLanguage}/atom.xml`)
+const authorSameAs = themeConfig.socials
+  .map((social) => social.href)
+  .filter((href) => /^https?:\/\//.test(href))
+const authorEntity = {
+  name: themeConfig.author,
+  url: new URL(withBasePath('/'), Astro.url).toString(),
+  sameAs: authorSameAs
+}
+const ogLocale = toOpenGraphLocale(themeConfig.locale)
+const ogAlternateLocales = Object.values(SITE_LANGUAGES)
+  .map((cfg) => toOpenGraphLocale(cfg.locale))
+  .filter((locale) => locale !== ogLocale)
+
 const structuredData = props.publishedTime
   ? createArticleStructuredData({
-      author: themeConfig.author,
+      author: authorEntity,
       canonical,
+      categories: props.categories,
       description: desc,
       imageUrl: optimizedImage,
       inLanguage: themeConfig.locale,
       keywords: props.keywords,
       publishedTime: props.publishedTime,
-      title: pageTitle
+      siteTitle: themeConfig.title,
+      siteUrl: siteHomeUrl,
+      title: pageTitle,
+      wordCount: props.wordCount
     })
   : createWebSiteStructuredData({
-      author: themeConfig.author,
+      author: authorEntity,
       canonical,
       description: desc,
       inLanguage: themeConfig.locale,
+      searchUrl,
       title: pageTitle
     })
+const breadcrumbStructuredData = props.breadcrumbs?.length
+  ? createBreadcrumbStructuredData(props.breadcrumbs)
+  : null
 ---
 
 <html lang={themeConfig.locale}>
@@ -102,6 +149,18 @@ const structuredData = props.publishedTime
             sizes: '180x180'
           },
           { rel: 'manifest', href: withBasePath('/site.webmanifest') },
+          {
+            rel: 'alternate',
+            type: 'application/atom+xml',
+            title: `${themeConfig.title} (Atom)`,
+            href: feedHref
+          },
+          {
+            rel: 'alternate',
+            type: 'text/plain',
+            title: 'LLMs.txt',
+            href: withBasePath('/llms.txt')
+          },
           ...linkAlternates.map((alternate) => ({
             rel: 'alternate',
             href: alternate.href,
@@ -112,6 +171,27 @@ const structuredData = props.publishedTime
           { name: 'application-name', content: themeConfig.title },
           { name: 'apple-mobile-web-app-title', content: themeConfig.title },
           { property: 'og:site_name', content: themeConfig.title },
+          { property: 'og:locale', content: ogLocale },
+          ...ogAlternateLocales.map((locale) => ({
+            property: 'og:locale:alternate',
+            content: locale
+          })),
+          ...(props.publishedTime
+            ? [
+                {
+                  property: 'article:published_time',
+                  content: props.publishedTime.toISOString()
+                },
+                { property: 'article:author', content: themeConfig.author },
+                ...(props.categories?.[0]
+                  ? [{ property: 'article:section', content: props.categories[0] }]
+                  : []),
+                ...(props.keywords ?? []).map((keyword) => ({
+                  property: 'article:tag',
+                  content: keyword
+                }))
+              ]
+            : []),
           ...(props.keywords?.length
             ? [{ name: 'keywords', content: props.keywords.join(', ') }]
             : []),
@@ -138,6 +218,15 @@ const structuredData = props.publishedTime
       is:inline
       set:html={JSON.stringify(structuredData)}
     />
+    {
+      breadcrumbStructuredData && (
+        <script
+          type='application/ld+json'
+          is:inline
+          set:html={JSON.stringify(breadcrumbStructuredData)}
+        />
+      )
+    }
     <GoogleAnalytics />
   </head>
   <body>

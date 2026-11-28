@@ -12,6 +12,7 @@ import {
   getLocalizedPath,
   TRANSLATED_LANGUAGES
 } from '~/i18n'
+import { getPageAlternates } from '~/utils/seo'
 
 export function getStaticPaths() {
   return TRANSLATED_LANGUAGES.map((language) => ({
@@ -23,6 +24,7 @@ export function getStaticPaths() {
 const { language } = Astro.props
 const allPosts = await getPosts({ language })
 const posts = allPosts.slice(0, 5)
+const alternates = getPageAlternates('/', Astro.url.origin)
 const categorySelections = Array.from(
   allPosts.reduce((categories, post) => {
     post.data.categories.forEach((category) => {
@@ -37,11 +39,11 @@ const categorySelections = Array.from(
 const { translate: t } = Astro.locals
 ---
 
-<LayoutDefault>
+<LayoutDefault alternates={alternates}>
   <section contain-layout un-flex='~ col gap-7.5'>
     {
       posts.map((post) => (
-        <Post post={post}>
+        <Post post={post} headingLevel='h2'>
           <p class='line-clamp-4'>{getPostDescription(post)}</p>
         </Post>
       ))

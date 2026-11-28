@@ -3,12 +3,14 @@ import { formatDate, getPathFromCategory } from '~/utils'
 import { getLanguageFromPost, getLocalizedPath, getPostPath } from '~/i18n'
 interface Props {
   post: Post
+  headingLevel?: 'h1' | 'h2'
 }
 
-const { post } = Astro.props
+const { post, headingLevel = 'h1' } = Astro.props
 const { translate: t } = Astro.locals
 const { category_map } = Astro.locals.config
 const postLanguage = getLanguageFromPost(post)
+const HeadingTag = headingLevel
 
 function getCategoryUrl(category: string) {
   return getLocalizedPath(
@@ -20,12 +22,15 @@ function getCategoryUrl(category: string) {
 
 <article class='heti'>
   <header>
-    <h1 class='post-title!' data-pagefind-meta='title'>
+    <HeadingTag
+      class='post-title!'
+      data-pagefind-meta={headingLevel === 'h1' ? 'title' : undefined}
+    >
       <a href={getPostPath(post)}>{post.data.title}</a>
-    </h1>
+    </HeadingTag>
     <div class='mt-2 text-3.5'>
       <span>{t('posted_at')}</span>
-      <time>{formatDate(post.data.pubDate)}</time>
+      <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
       {
         post.data.categories &&
           post.data.categories.map((category) => (

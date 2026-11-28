@@ -7,6 +7,7 @@ import ListSection from '~/components/ListSection.astro'
 import LayoutDefault from '~/layouts/LayoutDefault.astro'
 import { getPathFromCategory } from '~/utils/index'
 import { getLocalizedPath, type SiteLanguage } from '~/i18n'
+import { getPageAlternates, type BreadcrumbItem } from '~/utils/seo'
 
 interface Props {
   categories: Map<string, Post[]>
@@ -15,10 +16,27 @@ interface Props {
 
 const { categories, language } = Astro.props
 const { translate: t } = Astro.locals
-const { category_map } = Astro.locals.config
+const themeConfig = Astro.locals.config
+const { category_map } = themeConfig
+const alternates = getPageAlternates('/categories/', Astro.url.origin)
+const breadcrumbs: BreadcrumbItem[] = [
+  {
+    name: t('Home'),
+    url: new URL(getLocalizedPath('/', language), Astro.url).toString()
+  },
+  {
+    name: t('Categories'),
+    url: new URL(getLocalizedPath('/categories/', language), Astro.url).toString()
+  }
+]
 ---
 
-<LayoutDefault>
+<LayoutDefault
+  title={t('Categories')}
+  desc={`${t('Categories')}: ${Array.from(categories.keys()).join(', ')} - ${themeConfig.desc}`}
+  alternates={alternates}
+  breadcrumbs={breadcrumbs}
+>
   <ListSection title={t('Categories')}>
     {
       Array.from(categories).map(([key, value]) => (

@@ -6,13 +6,32 @@ import ListItem from '~/components/ListItem.astro'
 import ListSection from '~/components/ListSection.astro'
 import LayoutDefault from '~/layouts/LayoutDefault.astro'
 import { getPostTaxonomySummary } from '~/utils'
-import { getPostPath } from '~/i18n'
+import {
+  getLanguageFromLocale,
+  getLocalizedPath,
+  getPostPath
+} from '~/i18n'
+import { getPageAlternates, type BreadcrumbItem } from '~/utils/seo'
 
 interface Props {
   posts: Post[]
 }
 
 const { posts } = Astro.props
+const { translate: t } = Astro.locals
+const themeConfig = Astro.locals.config
+const currentLanguage = getLanguageFromLocale(themeConfig.locale)
+const alternates = getPageAlternates('/archive/', Astro.url.origin)
+const breadcrumbs: BreadcrumbItem[] = [
+  {
+    name: t('Home'),
+    url: new URL(getLocalizedPath('/', currentLanguage), Astro.url).toString()
+  },
+  {
+    name: t('Archive'),
+    url: new URL(getLocalizedPath('/archive/', currentLanguage), Astro.url).toString()
+  }
+]
 
 const postByYear = new Map<number, Post[]>()
 posts.forEach((post) => {
@@ -24,7 +43,12 @@ posts.forEach((post) => {
 })
 ---
 
-<LayoutDefault>
+<LayoutDefault
+  title={t('Archive')}
+  desc={`${t('Archive')} (${t('archive_count', posts.length)}) - ${themeConfig.desc}`}
+  alternates={alternates}
+  breadcrumbs={breadcrumbs}
+>
   <div un-flex='~ col gap-4'>
     {
       Array.from(postByYear.entries()).map(([year, posts]) => (

@@ -71,7 +71,18 @@ assert.match(archiveHtml, /教育 \/ AIとインターネット/)
 assert.match(archiveHtml, /SNS \/ X \/ YouTube/)
 
 assert.match(robotsTxt, /Sitemap: https:\/\/geeknees\.github\.io\/web-nikki\/sitemap\.xml/)
-assert.match(sitemapXml, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/)
+assert.match(
+  sitemapXml,
+  /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9" xmlns:xhtml="http:\/\/www\.w3\.org\/1999\/xhtml">/
+)
+assert.match(
+  sitemapXml,
+  /<xhtml:link rel="alternate" hreflang="en-us" href="https:\/\/geeknees\.github\.io\/web-nikki\/en\/posts\/2026-03-05\/"\/>/
+)
+assert.match(
+  sitemapXml,
+  /<xhtml:link rel="alternate" hreflang="x-default" href="https:\/\/geeknees\.github\.io\/web-nikki\/posts\/2026-03-05\/"\/>/
+)
 assert.match(sitemapXml, /<loc>https:\/\/geeknees\.github\.io\/web-nikki\/<\/loc>/)
 assert.doesNotMatch(sitemapXml, /<loc>https:\/\/geeknees\.github\.io\/web-nikki\/about\/<\/loc>/)
 assert.match(
@@ -163,5 +174,53 @@ assert.match(englishSearchHtml, /<html lang="en-us">/)
 assert.match(homepageHtml, /href="\/web-nikki\/search\/"/)
 assert.match(englishHomepageHtml, /href="\/web-nikki\/en\/search\/"/)
 assert.doesNotMatch(sitemapXml, /\/search\//)
+
+assert.match(
+  homepageHtml,
+  /<link rel="alternate" type="application\/atom\+xml" title="Web日記（web-nikki） \(Atom\)" href="\/web-nikki\/atom\.xml">/
+)
+assert.match(
+  homepageHtml,
+  /<link rel="alternate" type="text\/plain" title="LLMs\.txt" href="\/web-nikki\/llms\.txt">/
+)
+assert.match(
+  homepageHtml,
+  /rel="alternate" href="https:\/\/geeknees\.github\.io\/web-nikki\/en\/" hreflang="en-us"/
+)
+assert.match(
+  homepageHtml,
+  /rel="alternate" href="https:\/\/geeknees\.github\.io\/web-nikki\/" hreflang="x-default"/
+)
+assert.match(homepageHtml, /<meta property="og:locale" content="ja_JP">/)
+assert.match(homepageHtml, /"@type":"SearchAction"/)
+assert.match(homepageHtml, /"sameAs":\[/)
+
+assert.match(archiveHtml, /<title>アーカイブ - Web日記（web-nikki）<\/title>/)
+assert.match(archiveHtml, /"@type":"BreadcrumbList"/)
+assert.match(
+  archiveHtml,
+  /rel="alternate" href="https:\/\/geeknees\.github\.io\/web-nikki\/en\/archive\/" hreflang="en-us"/
+)
+
+const categoriesHtml = readFileSync(join(cwd, 'dist/categories/index.html'), 'utf8')
+assert.match(categoriesHtml, /<title>カテゴリー - Web日記（web-nikki）<\/title>/)
+assert.match(categoriesHtml, /"@type":"BreadcrumbList"/)
+
+assert.match(articleHtml, /"@type":"BreadcrumbList"/)
+assert.match(articleHtml, /"articleSection":\[/)
+assert.match(articleHtml, /"wordCount":\d+/)
+assert.match(articleHtml, /<meta property="article:published_time" content="2026-03-05T/)
+assert.match(articleHtml, /<time datetime="2026-03-05T/)
+
+assert.ok(existsSync(join(cwd, 'dist/llms.txt')), 'llms.txt is missing')
+assert.ok(existsSync(join(cwd, 'dist/llms-full.txt')), 'llms-full.txt is missing')
+const llmsTxt = readFileSync(join(cwd, 'dist/llms.txt'), 'utf8')
+const llmsFullTxt = readFileSync(join(cwd, 'dist/llms-full.txt'), 'utf8')
+assert.match(llmsTxt, /^# Web日記（web-nikki）/m)
+assert.match(llmsTxt, /https:\/\/geeknees\.github\.io\/web-nikki\/posts\/2026-03-05\//)
+assert.match(llmsTxt, /https:\/\/geeknees\.github\.io\/web-nikki\/en\/posts\/2026-03-05\//)
+assert.match(llmsTxt, /https:\/\/geeknees\.github\.io\/web-nikki\/zh\/posts\/2026-03-05\//)
+assert.match(llmsFullTxt, /^# Web日記（web-nikki） — Full Content Index/m)
+assert.match(llmsFullTxt, /URL: https:\/\/geeknees\.github\.io\/web-nikki\/posts\/2026-03-05\//)
 
 console.log('integration: build output SEO assertions passed')

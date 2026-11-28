@@ -23,13 +23,22 @@ interface Props {
 
 const { page, language } = Astro.props
 const { translate: t } = Astro.locals
+const themeConfig = Astro.locals.config
+const pageTitle =
+  page.currentPage > 1
+    ? `${t('Posts')} - ${t('page_number', page.currentPage)}`
+    : t('Posts')
 ---
 
-<LayoutDefault noindex={page.currentPage > 1}>
+<LayoutDefault
+  title={pageTitle}
+  desc={`${pageTitle} - ${themeConfig.desc}`}
+  noindex={page.currentPage > 1}
+>
   <section contain-layout un-flex='~ col gap-7.5'>
     {
       page.data.map((post) => (
-        <PostBody post={post}>
+        <PostBody post={post} headingLevel='h2'>
           <p class='line-clamp-4'>{getPostDescription(post)}</p>
         </PostBody>
       ))

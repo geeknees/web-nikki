@@ -5,8 +5,13 @@
 import ListItem from '~/components/ListItem.astro'
 import ListSection from '~/components/ListSection.astro'
 import LayoutDefault from '~/layouts/LayoutDefault.astro'
-import { getPostTaxonomySummary } from '~/utils'
-import { getPostPath } from '~/i18n'
+import { getPathFromCategory, getPostTaxonomySummary } from '~/utils'
+import {
+  getLanguageFromLocale,
+  getLocalizedPath,
+  getPostPath
+} from '~/i18n'
+import type { BreadcrumbItem } from '~/utils/seo'
 
 interface Props {
   categoryName: string
@@ -14,9 +19,37 @@ interface Props {
 }
 
 const { categoryName, posts } = Astro.props
+const { translate: t } = Astro.locals
+const themeConfig = Astro.locals.config
+const currentLanguage = getLanguageFromLocale(themeConfig.locale)
+const categoryUrl = new URL(
+  getLocalizedPath(
+    `/categories/${getPathFromCategory(categoryName, themeConfig.category_map)}/`,
+    currentLanguage
+  ),
+  Astro.url
+).toString()
+const breadcrumbs: BreadcrumbItem[] = [
+  {
+    name: t('Home'),
+    url: new URL(getLocalizedPath('/', currentLanguage), Astro.url).toString()
+  },
+  {
+    name: t('Categories'),
+    url: new URL(getLocalizedPath('/categories/', currentLanguage), Astro.url).toString()
+  },
+  {
+    name: categoryName,
+    url: categoryUrl
+  }
+]
 ---
 
-<LayoutDefault>
+<LayoutDefault
+  title={categoryName}
+  desc={`${categoryName} (${t('categories_count', posts.length)}) - ${themeConfig.desc}`}
+  breadcrumbs={breadcrumbs}
+>
   <ListSection title={categoryName}>
     {
       posts.map((post) => (

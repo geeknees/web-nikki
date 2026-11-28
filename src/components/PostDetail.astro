@@ -9,10 +9,13 @@ import Pagination from '~/components/Pagination.astro'
 import PostBody from '~/components/Post.astro'
 import {
   getLanguageFromPost,
+  getLocalizedPath,
   getPostPath,
   getPostTranslationKey,
   SITE_LANGUAGES
 } from '~/i18n'
+import { getPathFromCategory } from '~/utils'
+import { estimateWordCount, type BreadcrumbItem } from '~/utils/seo'
 
 interface Props {
   entry: Post
@@ -23,6 +26,8 @@ interface Props {
 const { entry, prev, next } = Astro.props
 const { Content } = await render(entry)
 const { translate: t } = Astro.locals
+const { category_map } = Astro.locals.config
+const postLanguage = getLanguageFromPost(entry)
 
 const allPosts = await getCollection('posts')
 const translationKey = getPostTranslationKey(entry)
@@ -32,15 +37,45 @@ const alternates = allPosts
     href: new URL(getPostPath(post), Astro.url).toString(),
     hreflang: SITE_LANGUAGES[getLanguageFromPost(post)].locale
   }))
+
+const primaryCategory = entry.data.categories[0]
+const breadcrumbs: BreadcrumbItem[] = [
+  {
+    name: t('Home'),
+    url: new URL(getLocalizedPath('/', postLanguage), Astro.url).toString()
+  },
+  ...(primaryCategory
+    ? [
+        {
+          name: primaryCategory,
+          url: new URL(
+            getLocalizedPath(
+              `/categories/${getPathFromCategory(primaryCategory, category_map)}/`,
+              postLanguage
+            ),
+            Astro.url
+          ).toString()
+        }
+      ]
+    : []),
+  {
+    name: entry.data.title,
+    url: new URL(getPostPath(entry), Astro.url).toString()
+  }
+]
+const wordCount = estimateWordCount(entry.body ?? '')
 ---
 
 <LayoutDefault
   title={entry.data.title}
   desc={entry.data.description}
   banner={entry.data.banner}
+  categories={entry.data.categories}
   keywords={entry.data.keywords}
   publishedTime={entry.data.pubDate}
+  wordCount={wordCount}
   alternates={alternates}
+  breadcrumbs={breadcrumbs}
 >
   <div data-pagefind-body>
     <PostBody post={entry}>

@@ -5,9 +5,14 @@ import assert from 'node:assert/strict'
 
 import {
   createArticleStructuredData,
+  createBreadcrumbStructuredData,
   createWebSiteStructuredData,
-  normalizeCanonicalUrl
+  estimateWordCount,
+  getPageAlternates,
+  normalizeCanonicalUrl,
+  toOpenGraphLocale
 } from '../../src/utils/seo.ts'
+import { buildLlmsFullTxt, buildLlmsTxt } from '../../src/utils/llms.ts'
 import {
   getKeywordSummary,
   getPostTaxonomySummary
@@ -199,5 +204,114 @@ assert.deepEqual(
     ['RubyKaigi', '2024-05-19_rubykaigi']
   ]
 )
+
+assert.equal(toOpenGraphLocale('ja-jp'), 'ja_JP')
+assert.equal(toOpenGraphLocale('en-us'), 'en_US')
+assert.equal(toOpenGraphLocale('zh-cn'), 'zh_CN')
+
+const pageAlternates = getPageAlternates('/archive/', 'https://geeknees.github.io')
+assert.deepEqual(pageAlternates, [
+  { href: 'https://geeknees.github.io/web-nikki/archive/', hreflang: 'ja-jp' },
+  { href: 'https://geeknees.github.io/web-nikki/en/archive/', hreflang: 'en-us' },
+  { href: 'https://geeknees.github.io/web-nikki/zh/archive/', hreflang: 'zh-cn' }
+])
+
+assert.equal(estimateWordCount('Hello world こんにちは'), 7)
+assert.equal(estimateWordCount('```js\nconst x = 1\n```\n本文テスト'), 5)
+
+const enrichedWebSite = createWebSiteStructuredData({
+  author: {
+    name: 'geeknees',
+    url: 'https://geeknees.github.io/web-nikki/',
+    sameAs: ['https://github.com/geeknees']
+  },
+  canonical,
+  description: "geeknees's Web日記（web-nikki）",
+  inLanguage: 'ja-jp',
+  searchUrl: 'https://geeknees.github.io/web-nikki/search/',
+  title: 'Web日記（web-nikki）'
+})
+assert.deepEqual(enrichedWebSite.author, {
+  '@type': 'Person',
+  name: 'geeknees',
+  url: 'https://geeknees.github.io/web-nikki/',
+  sameAs: ['https://github.com/geeknees']
+})
+assert.deepEqual(enrichedWebSite.potentialAction, {
+  '@type': 'SearchAction',
+  target: {
+    '@type': 'EntryPoint',
+    urlTemplate: 'https://geeknees.github.io/web-nikki/search/?q={search_term_string}'
+  },
+  'query-input': 'required name=search_term_string'
+})
+
+const enrichedArticle = createArticleStructuredData({
+  author: {
+    name: 'geeknees',
+    url: 'https://geeknees.github.io/web-nikki/',
+    sameAs: ['https://github.com/geeknees']
+  },
+  canonical: 'https://geeknees.github.io/web-nikki/posts/2026-03-05/',
+  categories: ['AIとインターネット'],
+  description: 'SNS は壊れている。',
+  imageUrl: 'https://geeknees.github.io/web-nikki/placeholder.png',
+  inLanguage: 'ja-jp',
+  keywords: ['SNS', 'X', 'YouTube'],
+  publishedTime: new Date('2026-03-05T00:00:00.000Z'),
+  siteTitle: 'Web日記（web-nikki）',
+  siteUrl: 'https://geeknees.github.io/web-nikki/',
+  title: 'SNS は壊れている – 特にX（旧Twitter）とYouTube',
+  wordCount: 1200
+})
+assert.deepEqual(enrichedArticle.articleSection, ['AIとインターネット'])
+assert.equal(enrichedArticle.wordCount, 1200)
+assert.deepEqual(enrichedArticle.isPartOf, {
+  '@type': 'WebSite',
+  name: 'Web日記（web-nikki）',
+  url: 'https://geeknees.github.io/web-nikki/'
+})
+
+const breadcrumb = createBreadcrumbStructuredData([
+  { name: 'ホーム', url: 'https://geeknees.github.io/web-nikki/' },
+  { name: 'アーカイブ', url: 'https://geeknees.github.io/web-nikki/archive/' }
+])
+assert.equal(breadcrumb['@type'], 'BreadcrumbList')
+assert.equal(Array.isArray(breadcrumb.itemListElement), true)
+assert.equal((breadcrumb.itemListElement as unknown[]).length, 2)
+
+const samplePosts = {
+  ja: [
+    {
+      title: 'テスト記事',
+      description: '記事の概要です。',
+      pubDate: new Date('2026-03-05T00:00:00.000Z'),
+      url: 'https://geeknees.github.io/web-nikki/posts/2026-03-05/',
+      categories: ['AIとインターネット'],
+      keywords: ['SNS', 'AI'],
+      body: 'import Foo from "./foo"\n\n本文テキストです。'
+    }
+  ],
+  en: [],
+  zh: []
+}
+const llmsTxt = buildLlmsTxt({
+  author: 'geeknees',
+  siteUrl: 'https://geeknees.github.io/',
+  socials: [{ name: 'github', href: 'https://github.com/geeknees' }],
+  postsByLanguage: samplePosts
+})
+assert.match(llmsTxt, /^# Web日記（web-nikki）/m)
+assert.match(llmsTxt, /https:\/\/geeknees\.github\.io\/web-nikki\/llms-full\.txt/)
+assert.match(llmsTxt, /\[テスト記事\]\(https:\/\/geeknees\.github\.io\/web-nikki\/posts\/2026-03-05\/\)/)
+
+const llmsFullTxt = buildLlmsFullTxt({
+  author: 'geeknees',
+  siteUrl: 'https://geeknees.github.io/',
+  postsByLanguage: samplePosts
+})
+assert.match(llmsFullTxt, /^## テスト記事/m)
+assert.match(llmsFullTxt, /本文テキストです。/)
+assert.doesNotMatch(llmsFullTxt, /^import Foo/m)
 
 console.log('unit: seo helpers passed')
