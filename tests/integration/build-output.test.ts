@@ -109,7 +109,7 @@ assert.match(articleHtml, /<h2 class="post-title">キーワード<\/h2>/)
 assert.match(articleHtml, /# SNS/)
 
 assert.match(englishHomepageHtml, /<html lang="en-us">/)
-assert.match(englishHomepageHtml, /Social media is broken/)
+assert.match(englishHomepageHtml, /Looking Back on Year One of AI/)
 assert.match(englishHomepageHtml, /href="\/web-nikki\/zh\/"/)
 assert.match(englishArticleHtml, /"inLanguage":"en-us"/)
 assert.match(englishArticleHtml, /<h2 class="post-title">Keywords<\/h2>/)

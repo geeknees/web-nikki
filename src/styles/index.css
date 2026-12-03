@@ -234,3 +234,13 @@ article.heti blockquote p {
   margin-block-start: 12px;
   margin-block-end: 12px;
 }
+
+/* Article body: roomier line spacing for Japanese prose. */
+article.heti {
+  line-height: 1.85;
+}
+
+/* Keep date-like first columns of article tables on one line. */
+article.heti td:first-child {
+  white-space: nowrap;
+}
