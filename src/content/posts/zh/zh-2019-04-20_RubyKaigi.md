@@ -18,7 +18,7 @@ keywords: ['RubyKaigi', 'Ruby', '社区', '会议']
 
 它先确定把 Ruby 要素缩小后的 nRuby 概念，再定义所需语法。具体来说包括面向对象、block、iterator、TDD 等。主要内容是介绍这些要素中的每一个都可以用汇编表达，并展示相应代码。
 
-![](/web-nikki/img/medium/1__9wxLuDB96ce__szMlfna5Kw.jpeg)
+![](/img/medium/1__9wxLuDB96ce__szMlfna5Kw.jpeg)
 
 这个 presentation 让我印象深刻的地方在于，用 30 多年前的机器和语言实现，虽然只是部分地，却表达了现代性的东西。因此它形成了一种新的表达。当然，它并不实用，但这是 Just For Fun 的尝试，所以那一点并不重要。这也证明 Apple II 这台机器拥有超越实用性的价值。
 

@@ -1,4 +1,4 @@
-// ABOUTME: Generates a single XML sitemap with hreflang alternates for the GitHub Pages deployment under /web-nikki.
+// ABOUTME: Generates a single XML sitemap with hreflang alternates for the GitHub Pages deployment.
 // ABOUTME: Avoids a sitemap index indirection so Search Console only needs to fetch one stable sitemap URL.
 
 import type { APIContext } from 'astro'

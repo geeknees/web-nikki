@@ -1,4 +1,4 @@
-// ABOUTME: Serves the llmstxt.org-compliant site index at /web-nikki/llms.txt.
+// ABOUTME: Serves the llmstxt.org-compliant site index at /llms.txt.
 // ABOUTME: Exposes site overview, author links, feeds, and multilingual post listings to AI crawlers.
 
 import type { APIContext } from 'astro'

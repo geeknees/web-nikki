@@ -9,7 +9,7 @@ categories: ['AI 与互联网']
 keywords: ['Anthropic', 'OpenAI', 'Claude', 'GPT', '模型年表']
 ---
 
-作为[回顾 AI 元年](https://geeknees.github.io/web-nikki/zh/posts/2026-12-03/)的补充，整理了 2025 年 11 月至 2026 年 11 月的主要模型发布。
+作为[回顾 AI 元年](https://nikki.geeknees.com/zh/posts/2026-12-03/)的补充，整理了 2025 年 11 月至 2026 年 11 月的主要模型发布。
 
 | 日期 | Anthropic | OpenAI |
 |---|---|---|

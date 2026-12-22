@@ -9,7 +9,7 @@ categories: ['AI and the Internet']
 keywords: ['Anthropic', 'OpenAI', 'Claude', 'GPT', 'Model timeline']
 ---
 
-A supplement to [Looking Back on Year One of AI](https://geeknees.github.io/web-nikki/en/posts/2026-12-03/), listing the main model releases from November 2025 to November 2026.
+A supplement to [Looking Back on Year One of AI](https://nikki.geeknees.com/en/posts/2026-12-03/), listing the main model releases from November 2025 to November 2026.
 
 | Date | Anthropic | OpenAI |
 |---|---|---|

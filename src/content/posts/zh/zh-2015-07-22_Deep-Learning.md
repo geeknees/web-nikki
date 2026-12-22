@@ -16,6 +16,6 @@ _A few days ago, Google released a Python Notebook to let you play with some of 
 
 我切实体会到，Docker 的方便之处就在于能轻松尝试这种东西。而且 DeepDream 能这么简单地跑起来也很厉害。让 DeepDream 解析图片，会变成下面这种感觉。
 
-![](/web-nikki/img/medium/1__z4Nx3J9HqctTV8AzjRAcsg.jpeg)
+![](/img/medium/1__z4Nx3J9HqctTV8AzjRAcsg.jpeg)
 
 各种意义上都很不得了。

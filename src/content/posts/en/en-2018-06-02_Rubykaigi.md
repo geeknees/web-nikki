@@ -43,4 +43,4 @@ Finally, the closing. Next time is Fukuoka.
 
 The team is still small and many things are hard, but I want to work so that everyone can come next year.
 
-![](/web-nikki/img/medium/1__DxFN__xu8ctPvB8g__NK8sJw.jpeg)
+![](/img/medium/1__DxFN__xu8ctPvB8g__NK8sJw.jpeg)

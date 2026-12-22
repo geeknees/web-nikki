@@ -1,4 +1,4 @@
-// ABOUTME: Serves the full-text Markdown index at /web-nikki/llms-full.txt.
+// ABOUTME: Serves the full-text Markdown index at /llms-full.txt.
 // ABOUTME: Lets AI assistants and retrieval pipelines ingest all default-language articles in one fetch.
 
 import type { APIContext } from 'astro'

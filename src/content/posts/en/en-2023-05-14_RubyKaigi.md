@@ -48,4 +48,4 @@ Here is a symbolic line from "Boyhood."
 
 RubyKaigi feels like a festival of people who are seizing the present. That is why RubyKaigi seizes us and does not let go. That is how it felt to me.
 
-![](/web-nikki/img/medium/1__Ls4ctdN15WwlNx8tVTABfw.jpeg)
+![](/img/medium/1__Ls4ctdN15WwlNx8tVTABfw.jpeg)

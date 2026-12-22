@@ -23,9 +23,9 @@ DAY1 的 Official Party 上，STORES 所属的 Ruby committer 笹田先生照顾
 
 时间稍微前后，DAY1 的 talk 时间里，妻子带孩子们去海边玩。talk 结束后，我从妻子那里接过孩子，前往 Official Party 会场。因为稍微迟到，虽然找到了几个同行员工，但一开始不知道该怎么融入。就在那时，笹田先生对我说“这边有一些孩子，要不要过来”，帮了很大的忙。
 
-![会场看到的海滩](/web-nikki/img/photo/P5150490.JPG)
+![会场看到的海滩](/img/photo/P5150490.JPG)
 
-![滑梯上的孩子](/web-nikki/img/photo/P5150487.JPG)
+![滑梯上的孩子](/img/photo/P5150487.JPG)
 
 水族馆 activity 的感想，孩子们没有讲太多。那是他们自己出去冒险的经验，所以我也不强行追问。接他们时，他们想要鲸鲨玩偶，于是在国际通的 antenna shop 买了。回家后也很珍惜，给它取名“りんりん”，一起睡觉。
 
@@ -39,7 +39,7 @@ RubyKaigi 最大的特征当然是 tech talk。这次也听到了超出期待的
 
 talk 的详细内容这里省略，但这次每一场 keynote 都特别精彩。虽然还有一些没能听到的内容，之后如果录像上传，我想再确认一遍。
 
-![Opening](/web-nikki/img/photo/IMG_6902.jpg)
+![Opening](/img/photo/IMG_6902.jpg)
 
 ### 走廊交流
 
@@ -59,7 +59,7 @@ Neurodiversity Salon 重视以游戏为基础的发展支援方法 DIRFloortime�
 
 ### 关于首里城
 
-![首里城入口](/web-nikki/img/photo/IMG_6891.jpg)
+![首里城入口](/img/photo/IMG_6891.jpg)
 
 我也去了正在重建中的首里城。首里城在 2019 年火灾中烧毁正殿等设施。它是日本唯一的朱色城，也是漆工艺作品。我有一位蒔絵师朋友长期参与首里城复元，所以亲眼看见这个过程对我很重要。
 
@@ -67,7 +67,7 @@ Neurodiversity Salon 重视以游戏为基础的发展支援方法 DIRFloortime�
 
 我的蒔絵师朋友长期参与首里城复元作业。现在本殿只能看到复元中的样子，也许不太容易特意访问，但对我来说，看见这个样子很重要。亲眼看到朋友参与的复元作业，我被其中的努力和献身打动。
 
-![小巷](/web-nikki/img/photo/P5140471.JPG)
+![小巷](/img/photo/P5140471.JPG)
 
 ### 个人心境变化
 
@@ -79,6 +79,6 @@ Neurodiversity Salon 重视以游戏为基础的发展支援方法 DIRFloortime�
 
 我相信家人可以成为更好的 team。如果孩子们以后想成为 programmer，希望有一天能一起听 session，并拥有讨论的时间。
 
-![龙神之汤前](/web-nikki/img/photo/P5180526.JPG)
+![龙神之汤前](/img/photo/P5180526.JPG)
 
 最后去捡珊瑚的孩子们。

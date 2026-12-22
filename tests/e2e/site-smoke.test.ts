@@ -32,10 +32,10 @@ assert.ok(
 )
 
 const homepageHtml = readFileSync(homepagePath, 'utf8')
-assert.match(homepageHtml, /href="\/web-nikki\/categories\/"/)
+assert.match(homepageHtml, /href="\/categories\/"/)
 assert.match(homepageHtml, /テーマ別に読む/)
-assert.match(homepageHtml, /href="\/web-nikki\/en\/"/)
-assert.match(homepageHtml, /href="\/web-nikki\/zh\/"/)
+assert.match(homepageHtml, /href="\/en\/"/)
+assert.match(homepageHtml, /href="\/zh\/"/)
 
 const topicSectionMatch = homepageHtml.match(
   /<section[^>]*>\s*<h2 class="post-title">テーマ別に読む<\/h2>([\s\S]*?)<\/section>\s*<footer/
@@ -45,7 +45,7 @@ assert.ok(topicSectionMatch, 'homepage did not render a readable topic section')
 
 const topicSectionHtml = topicSectionMatch[1]
 const topicPostHrefMatches = Array.from(
-  topicSectionHtml.matchAll(/href="\/web-nikki\/posts\/(?!page\/)([^"]+)\/"/g)
+  topicSectionHtml.matchAll(/href="\/posts\/(?!page\/)([^"]+)\/"/g)
 )
 
 assert.equal(
@@ -56,7 +56,7 @@ assert.equal(
 assert.match(topicSectionHtml, / — /)
 assert.match(topicSectionHtml, / \/ /)
 
-const firstPostSlug = getFirstCrawlablePostSlug(homepageHtml, '/web-nikki/posts/')
+const firstPostSlug = getFirstCrawlablePostSlug(homepageHtml, '/posts/')
 const firstPostPath = join(cwd, 'dist/posts', firstPostSlug, 'index.html')
 
 assert.ok(existsSync(firstPostPath), `post output is missing for ${firstPostSlug}`)
@@ -66,11 +66,11 @@ const firstPostHtml = readFileSync(firstPostPath, 'utf8')
 assert.match(
   firstPostHtml,
   new RegExp(
-    `<link rel="canonical" href="https://geeknees\\.github\\.io/web-nikki/posts/${firstPostSlug}/">`
+    `<link rel="canonical" href="https://nikki\\.geeknees\\.com/posts/${firstPostSlug}/">`
   )
 )
 assert.match(firstPostHtml, /<h2 class="post-title">キーワード<\/h2>/)
-assert.match(firstPostHtml, /href="\/web-nikki\/categories\/[^"]+\/"/)
+assert.match(firstPostHtml, /href="\/categories\/[^"]+\/"/)
 assert.match(firstPostHtml, /<meta name="keywords" content="[^"]+">/)
 assert.match(firstPostHtml, /<meta name="robots" content="index, follow">/)
 assert.match(firstPostHtml, /<article class="heti">/)
@@ -84,7 +84,7 @@ const firstTopicPostHtml = readBuiltHtml('posts', firstTopicPostSlug, 'index.htm
 assert.match(
   firstTopicPostHtml,
   new RegExp(
-    `<link rel="canonical" href="https://geeknees\\.github\\.io/web-nikki/posts/${firstTopicPostSlug}/">`
+    `<link rel="canonical" href="https://nikki\\.geeknees\\.com/posts/${firstTopicPostSlug}/">`
   )
 )
 assert.match(firstTopicPostHtml, /<meta name="keywords" content="[^"]+">/)
@@ -95,7 +95,7 @@ const englishHomepageHtml = readBuiltHtml('en', 'index.html')
 assert.match(englishHomepageHtml, /Read by topic/)
 const englishFirstPostSlug = getFirstCrawlablePostSlug(
   englishHomepageHtml,
-  '/web-nikki/en/posts/'
+  '/en/posts/'
 )
 
 const englishPostHtml = readBuiltHtml(
@@ -107,12 +107,12 @@ const englishPostHtml = readBuiltHtml(
 assert.match(
   englishPostHtml,
   new RegExp(
-    `<link rel="canonical" href="https://geeknees\\.github\\.io/web-nikki/en/posts/${englishFirstPostSlug}/">`
+    `<link rel="canonical" href="https://nikki\\.geeknees\\.com/en/posts/${englishFirstPostSlug}/">`
   )
 )
 assert.match(
   englishPostHtml,
-  new RegExp(`href="\\/web-nikki\\/zh\\/posts\\/${englishFirstPostSlug}\\/"`)
+  new RegExp(`href="\\/zh\\/posts\\/${englishFirstPostSlug}\\/"`)
 )
 assert.match(englishPostHtml, /<meta name="robots" content="index, follow">/)
 

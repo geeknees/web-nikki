@@ -8,7 +8,7 @@ export const THEME_CONFIG: App.Locals['config'] = {
   /** website description */
   desc: "geeknees's Web日記（web-nikki）",
   /** your deployed domain */
-  website: 'https://geeknees.github.io/',
+  website: 'https://nikki.geeknees.com/',
   /** your locale */
   locale: 'ja-jp',
   /** Google Analytics measurement ID */

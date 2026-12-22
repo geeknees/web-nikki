@@ -42,4 +42,4 @@ _Building applications with LLMs through composability._github.com](https://gith
 
 RubyKaigi 像是抓住当下的人们的祭典。所以 RubyKaigi 才会抓住我们不放。我有这样的感觉。
 
-![](/web-nikki/img/medium/1__Ls4ctdN15WwlNx8tVTABfw.jpeg)
+![](/img/medium/1__Ls4ctdN15WwlNx8tVTABfw.jpeg)

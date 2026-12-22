@@ -40,4 +40,4 @@ Ruby Committerの話。SO\_ORIGINAL\_DSTの話とか分からなすぎてかっ�
 
 まだまだチームが小さいのでいろいろと大変だけど来年はみんなで来れるように頑張りたいと思う。
 
-![](/web-nikki/img/medium/1__DxFN__xu8ctPvB8g__NK8sJw.jpeg)
+![](/img/medium/1__DxFN__xu8ctPvB8g__NK8sJw.jpeg)

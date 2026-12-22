@@ -6,7 +6,7 @@ categories: ['AIとインターネット']
 keywords: ['Anthropic', 'OpenAI', 'Claude', 'GPT', 'モデル年表']
 ---
 
-[AI元年の振り返り](https://geeknees.github.io/web-nikki/posts/2026-12-03/)の補足として、2025年11月から2026年11月までの主なモデル発表をまとめた。
+[AI元年の振り返り](https://nikki.geeknees.com/posts/2026-12-03/)の補足として、2025年11月から2026年11月までの主なモデル発表をまとめた。
 
 | 日付 | Anthropic | OpenAI |
 |---|---|---|
