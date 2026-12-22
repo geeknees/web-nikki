@@ -18,7 +18,7 @@ The presentation that left the strongest impression on me at this conference was
 
 The presentation defined the concept of nRuby, a smaller set of Ruby elements, and then defined the syntax needed for it: object orientation, blocks, iterators, TDD, and so on. The main content was to show that each of these elements can be expressed in assembler, along with the code.
 
-![](/web-nikki/img/medium/1__9wxLuDB96ce__szMlfna5Kw.jpeg)
+![](/img/medium/1__9wxLuDB96ce__szMlfna5Kw.jpeg)
 
 What impressed me about this presentation was that it used a machine and language implementation more than 30 years old to express something modern, even if only partially. That made it into a new kind of expression. Of course it is not practical, but since it was a Just For Fun attempt, that point is not very important. It also proved that the Apple II is a machine with value beyond practical use.
 

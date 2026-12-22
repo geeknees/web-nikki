@@ -43,4 +43,4 @@ Ruby Committer 的话题。SO\_ORIGINAL\_DST 之类完全不懂，但觉得很�
 
 团队还很小，所以有很多困难，但希望明年能努力让大家一起来。
 
-![](/web-nikki/img/medium/1__DxFN__xu8ctPvB8g__NK8sJw.jpeg)
+![](/img/medium/1__DxFN__xu8ctPvB8g__NK8sJw.jpeg)

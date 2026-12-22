@@ -41,22 +41,22 @@ assert.match(homepageHtml, /<title>Web日記（web-nikki） - geeknees<\/title>/
 assert.doesNotMatch(homepageHtml, /GitHub Pages documentation/)
 assert.match(
   homepageHtml,
-  /<link rel="canonical" href="https:\/\/geeknees\.github\.io\/web-nikki\/">/
+  /<link rel="canonical" href="https:\/\/nikki\.geeknees\.com\/">/
 )
 assert.match(
   homepageHtml,
-  /<link rel="icon" href="\/web-nikki\/favicon-48x48\.png" type="image\/png" sizes="48x48">/
+  /<link rel="icon" href="\/favicon-48x48\.png" type="image\/png" sizes="48x48">/
 )
 assert.match(
   homepageHtml,
-  /<link rel="icon" href="\/web-nikki\/favicon\.ico" sizes="any">/
+  /<link rel="icon" href="\/favicon\.ico" sizes="any">/
 )
 assert.match(
   homepageHtml,
-  /<link rel="apple-touch-icon" href="\/web-nikki\/apple-touch-icon\.png" sizes="180x180">/
+  /<link rel="apple-touch-icon" href="\/apple-touch-icon\.png" sizes="180x180">/
 )
-assert.match(homepageHtml, /<link rel="manifest" href="\/web-nikki\/site\.webmanifest">/)
-assert.match(homepageHtml, /href="\/web-nikki\/categories\/"/)
+assert.match(homepageHtml, /<link rel="manifest" href="\/site\.webmanifest">/)
+assert.match(homepageHtml, /href="\/categories\/"/)
 assert.match(homepageHtml, /<script type="application\/ld\+json">/)
 assert.match(homepageHtml, /"@type":"WebSite"/)
 assert.ok(existsSync(join(cwd, 'dist/favicon-48x48.png')), 'favicon PNG is missing')
@@ -70,56 +70,56 @@ assert.ok(existsSync(join(cwd, 'dist/site.webmanifest')), 'web manifest is missi
 assert.match(archiveHtml, /教育 \/ AIとインターネット/)
 assert.match(archiveHtml, /SNS \/ X \/ YouTube/)
 
-assert.match(robotsTxt, /Sitemap: https:\/\/geeknees\.github\.io\/web-nikki\/sitemap\.xml/)
+assert.match(robotsTxt, /Sitemap: https:\/\/nikki\.geeknees\.com\/sitemap\.xml/)
 assert.match(
   sitemapXml,
   /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9" xmlns:xhtml="http:\/\/www\.w3\.org\/1999\/xhtml">/
 )
 assert.match(
   sitemapXml,
-  /<xhtml:link rel="alternate" hreflang="en-us" href="https:\/\/geeknees\.github\.io\/web-nikki\/en\/posts\/2026-03-05\/"\/>/
+  /<xhtml:link rel="alternate" hreflang="en-us" href="https:\/\/nikki\.geeknees\.com\/en\/posts\/2026-03-05\/"\/>/
 )
 assert.match(
   sitemapXml,
-  /<xhtml:link rel="alternate" hreflang="x-default" href="https:\/\/geeknees\.github\.io\/web-nikki\/posts\/2026-03-05\/"\/>/
+  /<xhtml:link rel="alternate" hreflang="x-default" href="https:\/\/nikki\.geeknees\.com\/posts\/2026-03-05\/"\/>/
 )
-assert.match(sitemapXml, /<loc>https:\/\/geeknees\.github\.io\/web-nikki\/<\/loc>/)
-assert.doesNotMatch(sitemapXml, /<loc>https:\/\/geeknees\.github\.io\/web-nikki\/about\/<\/loc>/)
+assert.match(sitemapXml, /<loc>https:\/\/nikki\.geeknees\.com\/<\/loc>/)
+assert.doesNotMatch(sitemapXml, /<loc>https:\/\/nikki\.geeknees\.com\/about\/<\/loc>/)
 assert.match(
   sitemapXml,
-  /<loc>https:\/\/geeknees\.github\.io\/web-nikki\/posts\/2026-03-05\/<\/loc>/
-)
-assert.match(
-  sitemapXml,
-  /<loc>https:\/\/geeknees\.github\.io\/web-nikki\/en\/posts\/2026-03-05\/<\/loc>/
+  /<loc>https:\/\/nikki\.geeknees\.com\/posts\/2026-03-05\/<\/loc>/
 )
 assert.match(
   sitemapXml,
-  /<loc>https:\/\/geeknees\.github\.io\/web-nikki\/zh\/posts\/2026-03-05\/<\/loc>/
+  /<loc>https:\/\/nikki\.geeknees\.com\/en\/posts\/2026-03-05\/<\/loc>/
+)
+assert.match(
+  sitemapXml,
+  /<loc>https:\/\/nikki\.geeknees\.com\/zh\/posts\/2026-03-05\/<\/loc>/
 )
 
 assert.match(articleHtml, /"@type":"BlogPosting"/)
 assert.match(articleHtml, /"inLanguage":"ja-jp"/)
 assert.match(
   articleHtml,
-  /<link rel="canonical" href="https:\/\/geeknees\.github\.io\/web-nikki\/posts\/2026-03-05\/">/
+  /<link rel="canonical" href="https:\/\/nikki\.geeknees\.com\/posts\/2026-03-05\/">/
 )
-assert.match(articleHtml, /href="\/web-nikki\/categories\/AIとインターネット\/"/)
+assert.match(articleHtml, /href="\/categories\/AIとインターネット\/"/)
 assert.match(articleHtml, /<h2 class="post-title">キーワード<\/h2>/)
 assert.match(articleHtml, /# SNS/)
 
 assert.match(englishHomepageHtml, /<html lang="en-us">/)
 assert.match(englishHomepageHtml, /Looking Back on Year One of AI/)
-assert.match(englishHomepageHtml, /href="\/web-nikki\/zh\/"/)
+assert.match(englishHomepageHtml, /href="\/zh\/"/)
 assert.match(englishArticleHtml, /"inLanguage":"en-us"/)
 assert.match(englishArticleHtml, /<h2 class="post-title">Keywords<\/h2>/)
 assert.match(
   englishArticleHtml,
-  /rel="alternate" href="https:\/\/geeknees\.github\.io\/web-nikki\/zh\/posts\/2026-03-05\/" hreflang="zh-cn"/
+  /rel="alternate" href="https:\/\/nikki\.geeknees\.com\/zh\/posts\/2026-03-05\/" hreflang="zh-cn"/
 )
 assert.match(
   englishArticleHtml,
-  /rel="alternate" href="https:\/\/geeknees\.github\.io\/web-nikki\/posts\/2026-03-05\/" hreflang="x-default"/
+  /rel="alternate" href="https:\/\/nikki\.geeknees\.com\/posts\/2026-03-05\/" hreflang="x-default"/
 )
 assert.match(chineseArticleHtml, /"inLanguage":"zh-cn"/)
 assert.match(chineseArticleHtml, /<h2 class="post-title">关键词<\/h2>/)
@@ -129,15 +129,15 @@ assert.ok(generatedPostRoutes.includes('2023-05-14_rubykaigi'))
 assert.equal(generatedPostRoutes.includes('2023-05-14_RubyKaigi'), false)
 assert.match(
   rubyKaigiArticleHtml,
-  /<link rel="canonical" href="https:\/\/geeknees\.github\.io\/web-nikki\/posts\/2023-05-14_rubykaigi\/">/
+  /<link rel="canonical" href="https:\/\/nikki\.geeknees\.com\/posts\/2023-05-14_rubykaigi\/">/
 )
 assert.match(
   rubyKaigiArticleHtml,
-  /href="\/web-nikki\/en\/posts\/2023-05-14_rubykaigi\/"/
+  /href="\/en\/posts\/2023-05-14_rubykaigi\/"/
 )
 assert.match(
   rubyKaigiArticleHtml,
-  /rel="alternate" href="https:\/\/geeknees\.github\.io\/web-nikki\/zh\/posts\/2023-05-14_rubykaigi\/" hreflang="zh-cn"/
+  /rel="alternate" href="https:\/\/nikki\.geeknees\.com\/zh\/posts\/2023-05-14_rubykaigi\/" hreflang="zh-cn"/
 )
 
 const pagefindEntry = JSON.parse(
@@ -167,29 +167,29 @@ assert.doesNotMatch(homepageHtml, /data-pagefind-body/)
 const searchHtml = readFileSync(join(cwd, 'dist/search/index.html'), 'utf8')
 const englishSearchHtml = readFileSync(join(cwd, 'dist/en/search/index.html'), 'utf8')
 assert.match(searchHtml, /<html lang="ja-jp">/)
-assert.match(searchHtml, /\/web-nikki\/pagefind\/pagefind-component-ui\.js/)
-assert.match(searchHtml, /<pagefind-config bundle-path="\/web-nikki\/pagefind\/"/)
+assert.match(searchHtml, /\/pagefind\/pagefind-component-ui\.js/)
+assert.match(searchHtml, /<pagefind-config bundle-path="\/pagefind\/"/)
 assert.match(searchHtml, /<meta name="robots" content="noindex, follow">/)
 assert.match(englishSearchHtml, /<html lang="en-us">/)
-assert.match(homepageHtml, /href="\/web-nikki\/search\/"/)
-assert.match(englishHomepageHtml, /href="\/web-nikki\/en\/search\/"/)
+assert.match(homepageHtml, /href="\/search\/"/)
+assert.match(englishHomepageHtml, /href="\/en\/search\/"/)
 assert.doesNotMatch(sitemapXml, /\/search\//)
 
 assert.match(
   homepageHtml,
-  /<link rel="alternate" type="application\/atom\+xml" title="Web日記（web-nikki） \(Atom\)" href="\/web-nikki\/atom\.xml">/
+  /<link rel="alternate" type="application\/atom\+xml" title="Web日記（web-nikki） \(Atom\)" href="\/atom\.xml">/
 )
 assert.match(
   homepageHtml,
-  /<link rel="alternate" type="text\/plain" title="LLMs\.txt" href="\/web-nikki\/llms\.txt">/
+  /<link rel="alternate" type="text\/plain" title="LLMs\.txt" href="\/llms\.txt">/
 )
 assert.match(
   homepageHtml,
-  /rel="alternate" href="https:\/\/geeknees\.github\.io\/web-nikki\/en\/" hreflang="en-us"/
+  /rel="alternate" href="https:\/\/nikki\.geeknees\.com\/en\/" hreflang="en-us"/
 )
 assert.match(
   homepageHtml,
-  /rel="alternate" href="https:\/\/geeknees\.github\.io\/web-nikki\/" hreflang="x-default"/
+  /rel="alternate" href="https:\/\/nikki\.geeknees\.com\/" hreflang="x-default"/
 )
 assert.match(homepageHtml, /<meta property="og:locale" content="ja_JP">/)
 assert.match(homepageHtml, /"@type":"SearchAction"/)
@@ -199,7 +199,7 @@ assert.match(archiveHtml, /<title>アーカイブ - Web日記（web-nikki）<\/t
 assert.match(archiveHtml, /"@type":"BreadcrumbList"/)
 assert.match(
   archiveHtml,
-  /rel="alternate" href="https:\/\/geeknees\.github\.io\/web-nikki\/en\/archive\/" hreflang="en-us"/
+  /rel="alternate" href="https:\/\/nikki\.geeknees\.com\/en\/archive\/" hreflang="en-us"/
 )
 
 const categoriesHtml = readFileSync(join(cwd, 'dist/categories/index.html'), 'utf8')
@@ -217,10 +217,10 @@ assert.ok(existsSync(join(cwd, 'dist/llms-full.txt')), 'llms-full.txt is missing
 const llmsTxt = readFileSync(join(cwd, 'dist/llms.txt'), 'utf8')
 const llmsFullTxt = readFileSync(join(cwd, 'dist/llms-full.txt'), 'utf8')
 assert.match(llmsTxt, /^# Web日記（web-nikki）/m)
-assert.match(llmsTxt, /https:\/\/geeknees\.github\.io\/web-nikki\/posts\/2026-03-05\//)
-assert.match(llmsTxt, /https:\/\/geeknees\.github\.io\/web-nikki\/en\/posts\/2026-03-05\//)
-assert.match(llmsTxt, /https:\/\/geeknees\.github\.io\/web-nikki\/zh\/posts\/2026-03-05\//)
+assert.match(llmsTxt, /https:\/\/nikki\.geeknees\.com\/posts\/2026-03-05\//)
+assert.match(llmsTxt, /https:\/\/nikki\.geeknees\.com\/en\/posts\/2026-03-05\//)
+assert.match(llmsTxt, /https:\/\/nikki\.geeknees\.com\/zh\/posts\/2026-03-05\//)
 assert.match(llmsFullTxt, /^# Web日記（web-nikki） — Full Content Index/m)
-assert.match(llmsFullTxt, /URL: https:\/\/geeknees\.github\.io\/web-nikki\/posts\/2026-03-05\//)
+assert.match(llmsFullTxt, /URL: https:\/\/nikki\.geeknees\.com\/posts\/2026-03-05\//)
 
 console.log('integration: build output SEO assertions passed')

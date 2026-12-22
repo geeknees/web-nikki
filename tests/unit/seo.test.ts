@@ -30,10 +30,10 @@ import {
 } from '../../src/i18n.ts'
 
 const canonical = normalizeCanonicalUrl(
-  new URL('https://geeknees.github.io/web-nikki')
+  new URL('https://nikki.geeknees.com')
 )
 
-assert.equal(canonical, 'https://geeknees.github.io/web-nikki/')
+assert.equal(canonical, 'https://nikki.geeknees.com/')
 
 const websiteStructuredData = createWebSiteStructuredData({
   author: 'geeknees',
@@ -49,9 +49,9 @@ assert.equal(websiteStructuredData.inLanguage, 'ja-jp')
 
 const articleStructuredData = createArticleStructuredData({
   author: 'geeknees',
-  canonical: 'https://geeknees.github.io/web-nikki/posts/2026-03-05/',
+  canonical: 'https://nikki.geeknees.com/posts/2026-03-05/',
   description: 'SNS は壊れている。',
-  imageUrl: 'https://geeknees.github.io/web-nikki/placeholder.png',
+  imageUrl: 'https://nikki.geeknees.com/placeholder.png',
   inLanguage: 'ja-jp',
   keywords: ['SNS', 'X', 'YouTube'],
   publishedTime: new Date('2026-03-05T00:00:00.000Z'),
@@ -66,35 +66,35 @@ assert.equal(
 )
 assert.equal(
   articleStructuredData.mainEntityOfPage,
-  'https://geeknees.github.io/web-nikki/posts/2026-03-05/'
+  'https://nikki.geeknees.com/posts/2026-03-05/'
 )
 assert.equal(articleStructuredData.keywords, 'SNS, X, YouTube')
 
 assert.equal(DEFAULT_LANGUAGE, 'ja')
-assert.equal(withBasePath('/sitemap.xml'), '/web-nikki/sitemap.xml')
+assert.equal(withBasePath('/sitemap.xml'), '/sitemap.xml')
 assert.equal(
   getLocalizedPath('/posts/2026-03-05/', 'ja'),
-  '/web-nikki/posts/2026-03-05/'
+  '/posts/2026-03-05/'
 )
 assert.equal(
   getLocalizedPath('/posts/2026-03-05/', 'en'),
-  '/web-nikki/en/posts/2026-03-05/'
+  '/en/posts/2026-03-05/'
 )
 assert.equal(
   getLocalizedPath('/posts/2026-03-05/', 'zh'),
-  '/web-nikki/zh/posts/2026-03-05/'
+  '/zh/posts/2026-03-05/'
 )
 assert.equal(normalizePostSlug('2023-05-14_RubyKaigi'), '2023-05-14_rubykaigi')
 assert.equal(
   getLocalizedPath('/posts/2023-05-14_RubyKaigi/', 'en'),
-  '/web-nikki/en/posts/2023-05-14_rubykaigi/'
+  '/en/posts/2023-05-14_rubykaigi/'
 )
 assert.equal(
   getPostPath({
     id: 'en/2026-03-05',
     data: { language: 'en', postSlug: '2026-03-05' }
   } as Post),
-  '/web-nikki/en/posts/2026-03-05/'
+  '/en/posts/2026-03-05/'
 )
 assert.equal(
   getPostSlug({
@@ -115,7 +115,7 @@ assert.equal(
     id: 'en/en-2023-05-14_RubyKaigi',
     data: { language: 'en', postSlug: '2023-05-14_RubyKaigi' }
   } as Post),
-  '/web-nikki/en/posts/2023-05-14_rubykaigi/'
+  '/en/posts/2023-05-14_rubykaigi/'
 )
 assert.equal(
   getLanguageFromPost({ id: '2026-03-05', data: {} } as Post),
@@ -209,11 +209,11 @@ assert.equal(toOpenGraphLocale('ja-jp'), 'ja_JP')
 assert.equal(toOpenGraphLocale('en-us'), 'en_US')
 assert.equal(toOpenGraphLocale('zh-cn'), 'zh_CN')
 
-const pageAlternates = getPageAlternates('/archive/', 'https://geeknees.github.io')
+const pageAlternates = getPageAlternates('/archive/', 'https://nikki.geeknees.com')
 assert.deepEqual(pageAlternates, [
-  { href: 'https://geeknees.github.io/web-nikki/archive/', hreflang: 'ja-jp' },
-  { href: 'https://geeknees.github.io/web-nikki/en/archive/', hreflang: 'en-us' },
-  { href: 'https://geeknees.github.io/web-nikki/zh/archive/', hreflang: 'zh-cn' }
+  { href: 'https://nikki.geeknees.com/archive/', hreflang: 'ja-jp' },
+  { href: 'https://nikki.geeknees.com/en/archive/', hreflang: 'en-us' },
+  { href: 'https://nikki.geeknees.com/zh/archive/', hreflang: 'zh-cn' }
 ])
 
 assert.equal(estimateWordCount('Hello world こんにちは'), 7)
@@ -222,26 +222,26 @@ assert.equal(estimateWordCount('```js\nconst x = 1\n```\n本文テスト'), 5)
 const enrichedWebSite = createWebSiteStructuredData({
   author: {
     name: 'geeknees',
-    url: 'https://geeknees.github.io/web-nikki/',
+    url: 'https://nikki.geeknees.com/',
     sameAs: ['https://github.com/geeknees']
   },
   canonical,
   description: "geeknees's Web日記（web-nikki）",
   inLanguage: 'ja-jp',
-  searchUrl: 'https://geeknees.github.io/web-nikki/search/',
+  searchUrl: 'https://nikki.geeknees.com/search/',
   title: 'Web日記（web-nikki）'
 })
 assert.deepEqual(enrichedWebSite.author, {
   '@type': 'Person',
   name: 'geeknees',
-  url: 'https://geeknees.github.io/web-nikki/',
+  url: 'https://nikki.geeknees.com/',
   sameAs: ['https://github.com/geeknees']
 })
 assert.deepEqual(enrichedWebSite.potentialAction, {
   '@type': 'SearchAction',
   target: {
     '@type': 'EntryPoint',
-    urlTemplate: 'https://geeknees.github.io/web-nikki/search/?q={search_term_string}'
+    urlTemplate: 'https://nikki.geeknees.com/search/?q={search_term_string}'
   },
   'query-input': 'required name=search_term_string'
 })
@@ -249,18 +249,18 @@ assert.deepEqual(enrichedWebSite.potentialAction, {
 const enrichedArticle = createArticleStructuredData({
   author: {
     name: 'geeknees',
-    url: 'https://geeknees.github.io/web-nikki/',
+    url: 'https://nikki.geeknees.com/',
     sameAs: ['https://github.com/geeknees']
   },
-  canonical: 'https://geeknees.github.io/web-nikki/posts/2026-03-05/',
+  canonical: 'https://nikki.geeknees.com/posts/2026-03-05/',
   categories: ['AIとインターネット'],
   description: 'SNS は壊れている。',
-  imageUrl: 'https://geeknees.github.io/web-nikki/placeholder.png',
+  imageUrl: 'https://nikki.geeknees.com/placeholder.png',
   inLanguage: 'ja-jp',
   keywords: ['SNS', 'X', 'YouTube'],
   publishedTime: new Date('2026-03-05T00:00:00.000Z'),
   siteTitle: 'Web日記（web-nikki）',
-  siteUrl: 'https://geeknees.github.io/web-nikki/',
+  siteUrl: 'https://nikki.geeknees.com/',
   title: 'SNS は壊れている – 特にX（旧Twitter）とYouTube',
   wordCount: 1200
 })
@@ -269,12 +269,12 @@ assert.equal(enrichedArticle.wordCount, 1200)
 assert.deepEqual(enrichedArticle.isPartOf, {
   '@type': 'WebSite',
   name: 'Web日記（web-nikki）',
-  url: 'https://geeknees.github.io/web-nikki/'
+  url: 'https://nikki.geeknees.com/'
 })
 
 const breadcrumb = createBreadcrumbStructuredData([
-  { name: 'ホーム', url: 'https://geeknees.github.io/web-nikki/' },
-  { name: 'アーカイブ', url: 'https://geeknees.github.io/web-nikki/archive/' }
+  { name: 'ホーム', url: 'https://nikki.geeknees.com/' },
+  { name: 'アーカイブ', url: 'https://nikki.geeknees.com/archive/' }
 ])
 assert.equal(breadcrumb['@type'], 'BreadcrumbList')
 assert.equal(Array.isArray(breadcrumb.itemListElement), true)
@@ -286,7 +286,7 @@ const samplePosts = {
       title: 'テスト記事',
       description: '記事の概要です。',
       pubDate: new Date('2026-03-05T00:00:00.000Z'),
-      url: 'https://geeknees.github.io/web-nikki/posts/2026-03-05/',
+      url: 'https://nikki.geeknees.com/posts/2026-03-05/',
       categories: ['AIとインターネット'],
       keywords: ['SNS', 'AI'],
       body: 'import Foo from "./foo"\n\n本文テキストです。'
@@ -297,17 +297,17 @@ const samplePosts = {
 }
 const llmsTxt = buildLlmsTxt({
   author: 'geeknees',
-  siteUrl: 'https://geeknees.github.io/',
+  siteUrl: 'https://nikki.geeknees.com/',
   socials: [{ name: 'github', href: 'https://github.com/geeknees' }],
   postsByLanguage: samplePosts
 })
 assert.match(llmsTxt, /^# Web日記（web-nikki）/m)
-assert.match(llmsTxt, /https:\/\/geeknees\.github\.io\/web-nikki\/llms-full\.txt/)
-assert.match(llmsTxt, /\[テスト記事\]\(https:\/\/geeknees\.github\.io\/web-nikki\/posts\/2026-03-05\/\)/)
+assert.match(llmsTxt, /https:\/\/nikki\.geeknees\.com\/llms-full\.txt/)
+assert.match(llmsTxt, /\[テスト記事\]\(https:\/\/nikki\.geeknees\.com\/posts\/2026-03-05\/\)/)
 
 const llmsFullTxt = buildLlmsFullTxt({
   author: 'geeknees',
-  siteUrl: 'https://geeknees.github.io/',
+  siteUrl: 'https://nikki.geeknees.com/',
   postsByLanguage: samplePosts
 })
 assert.match(llmsFullTxt, /^## テスト記事/m)

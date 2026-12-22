@@ -50,7 +50,7 @@ The content is confidential, so it is not public.
     - Premise 1: development members are basically extremely busy.
     - Premise 2: adding features, or making the product multifunctional, lowers user experience.
 
-![](/web-nikki/img/medium/1__C55Ejg5SntkTc6tJdtYo3Q.jpeg)
+![](/img/medium/1__C55Ejg5SntkTc6tJdtYo3Q.jpeg)
 
 ### 6\. Current sprint in progress
 

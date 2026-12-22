@@ -19,9 +19,9 @@ I work remotely, and after the children return from kindergarten or school, I of
 
 At the Day 1 Official Party, Sasada, a Ruby committer at STORES, kindly guided us to an area where other children were present. People grilled meat for us, and the children enjoyed their first BBQ. They also played with other children at the venue, freely overriding the rules of tag. It felt very RubyKaigi, and even like Wittgenstein's language games.
 
-![Beach seen from the venue](/web-nikki/img/photo/P5150490.JPG)
+![Beach seen from the venue](/img/photo/P5150490.JPG)
 
-![Children seen from the slide](/web-nikki/img/photo/P5150487.JPG)
+![Children seen from the slide](/img/photo/P5150487.JPG)
 
 The children did not tell me much about the aquarium afterward. Since it was their own adventure, I did not force them to talk. They wanted a whale shark plush toy, so we bought one on Kokusai Street. Even after returning home, they treasured it and named it "Rinrin."
 
@@ -31,7 +31,7 @@ I thank chief organizer Matsuda, committer Sasada, STORES, the RubyKaigi team, a
 
 The biggest feature of RubyKaigi is the tech talks. This year again, the talks exceeded expectations. I was happy that I could understand more little by little, and I was moved by being able to feel the speakers' emotions and histories. Parser development around tools, practical ruby.wasm use cases, Namespace, and Happy Eyeballs were especially memorable.
 
-![Opening](/web-nikki/img/photo/IMG_6902.jpg)
+![Opening](/img/photo/IMG_6902.jpg)
 
 ### Hallway Communication
 
@@ -45,11 +45,11 @@ In my spare time, I help operate Henkaku, a Web3 community hosted by Joi Ito. Re
 
 ### Shuri Castle
 
-![Entrance to Shuri Castle](/web-nikki/img/photo/IMG_6891.jpg)
+![Entrance to Shuri Castle](/img/photo/IMG_6891.jpg)
 
 I also visited Shuri Castle, which is being reconstructed after the 2019 fire. Shuri Castle is Japan's only vermilion castle and a work of lacquer craft. A friend of mine, a maki-e artist, has long been involved in the restoration. Seeing that work in progress was important to me.
 
-![Back alley](/web-nikki/img/photo/P5140471.JPG)
+![Back alley](/img/photo/P5140471.JPG)
 
 ### Personal Change
 
@@ -57,6 +57,6 @@ This RubyKaigi made me notice changes in my own state of mind. I still have high
 
 I also strongly felt that I must balance caring for my family. I see my family as members working together to build a better society. Rather than only behaving as a guardian, I want us to enjoy the adventure of life as a team. If my children ever aim to become programmers, I hope we can listen to sessions together and discuss them someday.
 
-![In front of Ryujin no Yu](/web-nikki/img/photo/P5180526.JPG)
+![In front of Ryujin no Yu](/img/photo/P5180526.JPG)
 
 The children going to pick up coral at the end.

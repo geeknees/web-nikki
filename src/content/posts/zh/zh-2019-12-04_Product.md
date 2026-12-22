@@ -50,7 +50,7 @@ keywords: ['产品开发', '优先级', '决策', '开发循环']
     - 前提条件 1：开发成员基本上非常忙
     - 前提条件 2：增加功能（多功能化）会降低用户体验
 
-![](/web-nikki/img/medium/1__C55Ejg5SntkTc6tJdtYo3Q.jpeg)
+![](/img/medium/1__C55Ejg5SntkTc6tJdtYo3Q.jpeg)
 
 ### 6\. 当前进行中的 sprint
 

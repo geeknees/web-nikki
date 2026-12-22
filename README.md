@@ -1,6 +1,6 @@
 # web-nikki
 
-Personal blog published at <https://geeknees.github.io/web-nikki/>.
+Personal blog published at <https://nikki.geeknees.com/>.
 
 This repository is an Astro static site for Japanese posts and their English and Chinese translations. It started from `astro-theme-typography`, but it is now maintained as a site-specific codebase rather than an upstream theme fork.
 
@@ -70,7 +70,7 @@ pnpm new-post
 
 Site configuration is in `src/theme.config.ts`.
 
-Route and language helpers are in `src/i18n.ts`. The canonical base path is `SITE_BASE_PATH`, currently `/web-nikki`; avoid hardcoding that path in components or routes.
+Route and language helpers are in `src/i18n.ts`. The canonical base path is `SITE_BASE_PATH`, currently empty because the site is served from the domain root; avoid hardcoding that path in components or routes.
 
 Google Analytics is controlled by `googleAnalyticsId` in `src/theme.config.ts`. Leave it unset to omit the tracking scripts.
 

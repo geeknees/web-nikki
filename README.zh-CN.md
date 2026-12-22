@@ -1,6 +1,6 @@
 # web-nikki
 
-个人博客，发布地址：<https://geeknees.github.io/web-nikki/>。
+个人博客，发布地址：<https://nikki.geeknees.com/>。
 
 这个仓库是一个 Astro 静态站点，用于发布日文文章及其英文、中文翻译。它最初来自 `astro-theme-typography`，但现在按本站需求独立维护，不再作为通用主题使用。
 
@@ -70,7 +70,7 @@ pnpm new-post
 
 站点配置在 `src/theme.config.ts`。
 
-路径和语言相关 helper 在 `src/i18n.ts`。唯一的 base path 来源是 `SITE_BASE_PATH`，当前为 `/web-nikki`；不要在组件或 route 中重复硬编码。
+路径和语言相关 helper 在 `src/i18n.ts`。唯一的 base path 来源是 `SITE_BASE_PATH`，当前为空，因为网站部署在域名根路径；不要在组件或 route 中重复硬编码。
 
 Google Analytics 由 `src/theme.config.ts` 中的 `googleAnalyticsId` 控制。未设置时不会输出 tracking scripts。
 

@@ -2,7 +2,7 @@
 // ABOUTME: Keeps Japanese URLs stable while adding prefixed English and Chinese pages.
 
 export const DEFAULT_LANGUAGE = 'ja'
-export const SITE_BASE_PATH = '/web-nikki'
+export const SITE_BASE_PATH = ''
 
 export function withBasePath(pathname: string) {
   const suffix = pathname.startsWith('/') ? pathname : `/${pathname}`

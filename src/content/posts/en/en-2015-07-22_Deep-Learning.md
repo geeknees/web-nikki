@@ -16,6 +16,6 @@ _A few days ago, Google released a Python Notebook to let you play with some of 
 
 This made me feel strongly that Docker is convenient because it lets you casually try things like this. It is also amazing that DeepDream can be run so easily. When you have DeepDream analyze an image, it looks like this.
 
-![](/web-nikki/img/medium/1__z4Nx3J9HqctTV8AzjRAcsg.jpeg)
+![](/img/medium/1__z4Nx3J9HqctTV8AzjRAcsg.jpeg)
 
 Pretty wild.
