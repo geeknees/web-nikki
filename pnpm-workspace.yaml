@@ -4,3 +4,19 @@ allowBuilds:
 onlyBuiltDependencies:
   - esbuild
   - sharp
+# 親パッケージの指定が古く、通常の更新では脆弱性の修正版まで上がらない依存を差し替える。
+# 親が対応したら、その行を外す。
+overrides:
+  "svgo>css-select": ^7.0.0
+  "svgo>css-what": ^8.1.0
+  "css-select>css-what": ^8.1.0
+  "css-select>domutils": ^4.1.0
+  "htmlparser2>domutils": ^4.1.0
+  "hast-util-from-html>parse5": ^8.1.1
+  "hast-util-raw>parse5": ^8.1.1
+  "rehype-katex>katex": ^0.18.2
+  "micromark-extension-math>katex": ^0.18.2
+  "importx>esbuild": ^0.25.0
+  "semver@6": ^6.3.2
+  # 0.1.2 はベータ版の @emnapi/runtime と組み合わさるとビルドが止まる。
+  "@astrojs/language-server>@astrojs/astro2tsx": ^0.1.6
