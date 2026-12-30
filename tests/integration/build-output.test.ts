@@ -227,25 +227,19 @@ const aboutPages = [
     path: '/about/',
     title: '自己紹介 - Web日記（web-nikki）',
     navLabel: '自己紹介',
-    body: /このWeb日記は2015年から書いています。/,
-    profileUrl: 'https://geeknees.com/ja/#about',
-    profileLabel: 'geeknees.comの自己紹介を見る'
+    profileUrl: 'https://geeknees.com/ja/#about'
   },
   {
     path: '/en/about/',
     title: 'About - Web Diary (web-nikki)',
     navLabel: 'About',
-    body: /I’ve kept this web diary since 2015\./,
-    profileUrl: 'https://geeknees.com/#about',
-    profileLabel: 'See my profile on geeknees.com'
+    profileUrl: 'https://geeknees.com/#about'
   },
   {
     path: '/zh/about/',
     title: '关于 - Web日记（web-nikki）',
     navLabel: '关于',
-    body: /这个网络日记从2015年写到现在/,
-    profileUrl: 'https://geeknees.com/zh/#about',
-    profileLabel: '在 geeknees.com 查看我的自我介绍'
+    profileUrl: 'https://geeknees.com/zh/#about'
   }
 ]
 const aboutDescriptions = new Set<string>()
@@ -258,9 +252,8 @@ for (const page of aboutPages) {
   assert.ok(html.includes(`<link rel="canonical" href="${canonicalUrl}">`))
   assert.match(html, /<meta name="robots" content="index, follow">/)
   assert.match(html, /"@type":"BreadcrumbList"/)
-  assert.match(html, page.body)
-  assert.match(html, /href="https:\/\/catal\.jp\/company\/"/)
-  assert.match(html, /href="https:\/\/nendworks\.com\/"/)
+  assert.match(html, /<h1[^>]*>Masumi Kawasaki<\/h1>/)
+  assert.doesNotMatch(html, /川崎/)
   assert.doesNotMatch(html, /data-pagefind-body/)
 
   for (const [hreflang, path] of [
@@ -284,7 +277,7 @@ for (const page of aboutPages) {
   assert.equal(profileLinks.length, 1, `${page.path} must link to the profile exactly once`)
   assert.ok(profileLinks[0].includes(`href="${page.profileUrl}"`))
   assert.ok(profileLinks[0].includes('rel="me noopener"'))
-  assert.ok(profileLinks[0].includes(page.profileLabel))
+  assert.ok(profileLinks[0].includes('>geeknees.com<'))
 
   const description = html.match(/<meta name="description" content="([^"]+)">/)?.[1]
   assert.ok(description, `${page.path} description is missing`)
