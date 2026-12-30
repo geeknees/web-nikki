@@ -96,7 +96,7 @@ export async function GET(_context: APIContext) {
     }
   }
 
-  const staticPaths = ['/', '/archive/', '/categories/']
+  const staticPaths = ['/', '/archive/', '/categories/', '/about/']
   const staticAlternates = new Map(
     staticPaths.map((pathname) => [
       pathname,

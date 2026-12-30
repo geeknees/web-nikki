@@ -151,6 +151,22 @@ body::-webkit-scrollbar {
   }
 }
 
+/* Short desktop windows: tighten the sticky sidebar so the language links stay reachable. */
+@media (min-width: 1024px) and (max-height: 880px) {
+  .site-sidebar {
+    gap: 1rem !important;
+    padding-block: 1.5rem !important;
+  }
+
+  .site-brand:not(:hover) {
+    padding-bottom: 1rem !important;
+  }
+
+  .language-nav {
+    flex-direction: row !important;
+  }
+}
+
 a,
 article.heti a,
 article.heti a code {

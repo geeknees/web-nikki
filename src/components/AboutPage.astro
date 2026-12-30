@@ -1,0 +1,50 @@
+---
+// ABOUTME: Renders the author's name and profile link, shared by the default and localized about routes.
+// ABOUTME: The introduction itself lives on geeknees.com, so this page only points there.
+
+import LayoutDefault from '~/layouts/LayoutDefault.astro'
+import {
+  getLanguageFromLocale,
+  getLocalizedPath,
+  SITE_LANGUAGES
+} from '~/i18n'
+import { getPageAlternates, type BreadcrumbItem } from '~/utils/seo'
+
+const AUTHOR_NAME = 'Masumi Kawasaki'
+
+const DESCRIPTIONS = {
+  ja: 'このWeb日記を書いているMasumi Kawasaki（geeknees）のページです。',
+  en: 'Masumi Kawasaki (geeknees), the author of this web diary.',
+  zh: '本网络日记的作者 Masumi Kawasaki（geeknees）。'
+}
+
+const { translate: t } = Astro.locals
+const currentLanguage = getLanguageFromLocale(Astro.locals.config.locale)
+const desc = DESCRIPTIONS[currentLanguage]
+const { profileUrl } = SITE_LANGUAGES[currentLanguage]
+const alternates = getPageAlternates('/about/', Astro.url.origin)
+const breadcrumbs: BreadcrumbItem[] = [
+  {
+    name: t('Home'),
+    url: new URL(getLocalizedPath('/', currentLanguage), Astro.url).toString()
+  },
+  {
+    name: t('About'),
+    url: new URL(getLocalizedPath('/about/', currentLanguage), Astro.url).toString()
+  }
+]
+---
+
+<LayoutDefault
+  title={t('About')}
+  desc={desc}
+  alternates={alternates}
+  breadcrumbs={breadcrumbs}
+>
+  <article class='heti about-page'>
+    <h1 class='post-title!' lang='en'>{AUTHOR_NAME}</h1>
+    <p class='text-4.5 font-bold'>
+      <a href={profileUrl} rel='me noopener'>geeknees.com</a>
+    </p>
+  </article>
+</LayoutDefault>

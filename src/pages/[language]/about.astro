@@ -1,0 +1,15 @@
+---
+// ABOUTME: Localized about page introducing the author in English and Chinese.
+// ABOUTME: Shares its copy and layout with the Japanese route through AboutPage.
+
+import AboutPage from '~/components/AboutPage.astro'
+import { TRANSLATED_LANGUAGES } from '~/i18n'
+
+export function getStaticPaths() {
+  return TRANSLATED_LANGUAGES.map((language) => ({
+    params: { language }
+  }))
+}
+---
+
+<AboutPage />

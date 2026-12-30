@@ -51,6 +51,10 @@ export const THEME_CONFIG: App.Locals['config'] = {
     {
       name: 'Search',
       href: withBasePath('/search')
+    },
+    {
+      name: 'About',
+      href: withBasePath('/about')
     }
   ],
   /** your category name mapping, which the `path` will be shown in the url */

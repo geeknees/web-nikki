@@ -9,27 +9,33 @@ export function withBasePath(pathname: string) {
   return `${SITE_BASE_PATH}${suffix}`.replace(/\/{2,}/g, '/')
 }
 
+/** The author's profile site, which gathers their other projects and accounts. */
+export const PROFILE_SITE_URL = 'https://geeknees.com/'
+
 export const SITE_LANGUAGES = {
   ja: {
     locale: 'ja-jp',
     label: '日本語',
     pathPrefix: '',
     title: 'Web日記（web-nikki）',
-    desc: "geeknees's Web日記（web-nikki）"
+    desc: "geeknees's Web日記（web-nikki）",
+    profileUrl: `${PROFILE_SITE_URL}ja/#about`
   },
   en: {
     locale: 'en-us',
     label: 'English',
     pathPrefix: '/en',
     title: 'Web Diary (web-nikki)',
-    desc: "geeknees's web diary about engineering, product work, learning, and everyday life."
+    desc: "geeknees's web diary about engineering, product work, learning, and everyday life.",
+    profileUrl: `${PROFILE_SITE_URL}#about`
   },
   zh: {
     locale: 'zh-cn',
     label: '中文',
     pathPrefix: '/zh',
     title: 'Web日记（web-nikki）',
-    desc: 'geeknees 关于工程、产品、学习与生活的网络日记。'
+    desc: 'geeknees 关于工程、产品、学习与生活的网络日记。',
+    profileUrl: `${PROFILE_SITE_URL}zh/#about`
   }
 } as const
 
@@ -97,7 +103,7 @@ export const LANGUAGES = {
     Categories: 'カテゴリー',
     Archive: 'アーカイブ',
     Tags: 'タグ',
-    About: '私について',
+    About: '自己紹介',
     Links: 'リンク',
 
     posted_at: '投稿日',

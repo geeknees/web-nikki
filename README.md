@@ -11,6 +11,7 @@ This repository is an Astro static site for Japanese posts and their English and
 - GitHub Pages deployment
 - Atom feed and a hand-written sitemap route
 - Japanese root routes with English and Chinese routes under `/en` and `/zh`
+- Author name and profile link at `/about/`, `/en/about/`, and `/zh/about/` (`src/components/AboutPage.astro`)
 - Full-text search with [Pagefind](https://pagefind.app/) at `/search/`, `/en/search/`, and `/zh/search/`
 
 ## Search

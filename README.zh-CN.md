@@ -11,6 +11,7 @@
 - GitHub Pages 部署
 - Atom feed 和自定义 sitemap route
 - 日文页面在根路径，英文和中文页面分别在 `/en` 和 `/zh`
+- 作者姓名与个人主页链接：`/about/`、`/en/about/`、`/zh/about/`（`src/components/AboutPage.astro`）
 - 使用 [Pagefind](https://pagefind.app/) 提供全文搜索：`/search/`、`/en/search/`、`/zh/search/`
 
 ## 搜索

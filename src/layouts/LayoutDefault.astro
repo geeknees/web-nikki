@@ -19,6 +19,7 @@ import {
 } from '~/utils/seo'
 import {
   DEFAULT_LANGUAGE,
+  PROFILE_SITE_URL,
   SITE_LANGUAGES,
   getLanguageFromLocale,
   getLocalizedPath,
@@ -81,9 +82,12 @@ const feedHref =
   currentLanguage === DEFAULT_LANGUAGE
     ? withBasePath('/atom.xml')
     : withBasePath(`/${currentLanguage}/atom.xml`)
-const authorSameAs = themeConfig.socials
-  .map((social) => social.href)
-  .filter((href) => /^https?:\/\//.test(href))
+const authorSameAs = [
+  ...themeConfig.socials
+    .map((social) => social.href)
+    .filter((href) => /^https?:\/\//.test(href)),
+  PROFILE_SITE_URL
+]
 const authorEntity = {
   name: themeConfig.author,
   url: new URL(withBasePath('/'), Astro.url).toString(),
