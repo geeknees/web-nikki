@@ -1,0 +1,94 @@
+---
+// ABOUTME: Renders the short author introduction shared by the default and localized about routes.
+// ABOUTME: Keeps the copy for all three languages together and links to the full profile on geeknees.com.
+
+import LayoutDefault from '~/layouts/LayoutDefault.astro'
+import {
+  getLanguageFromLocale,
+  getLocalizedPath,
+  SITE_LANGUAGES
+} from '~/i18n'
+import { getPageAlternates, type BreadcrumbItem } from '~/utils/seo'
+
+const CATAL_URL = 'https://catal.jp/company/'
+const NENDWORKS_URL = 'https://nendworks.com/'
+
+const COPY = {
+  ja: {
+    desc: 'geeknees（川崎 真素実）の自己紹介です。仕事と、2015年から書いているこのWeb日記の主な話題を紹介します。',
+    profileLabel: 'geeknees.comの自己紹介を見る'
+  },
+  en: {
+    desc: 'About Masumi Kawasaki, also known as geeknees: work, and what this web diary has covered since 2015.',
+    profileLabel: 'See my profile on geeknees.com'
+  },
+  zh: {
+    desc: 'geeknees（川崎 真素実）的自我介绍：目前的工作，以及这个从2015年写到现在的网络日记的主要话题。',
+    profileLabel: '在 geeknees.com 查看我的自我介绍'
+  }
+}
+
+const { translate: t } = Astro.locals
+const currentLanguage = getLanguageFromLocale(Astro.locals.config.locale)
+const { desc, profileLabel } = COPY[currentLanguage]
+const { profileUrl } = SITE_LANGUAGES[currentLanguage]
+const alternates = getPageAlternates('/about/', Astro.url.origin)
+const breadcrumbs: BreadcrumbItem[] = [
+  {
+    name: t('Home'),
+    url: new URL(getLocalizedPath('/', currentLanguage), Astro.url).toString()
+  },
+  {
+    name: t('About'),
+    url: new URL(getLocalizedPath('/about/', currentLanguage), Astro.url).toString()
+  }
+]
+---
+
+<LayoutDefault
+  title={t('About')}
+  desc={desc}
+  alternates={alternates}
+  breadcrumbs={breadcrumbs}
+>
+  <article class='heti about-page'>
+    <h1 class='post-title!'>{t('About')}</h1>
+    {
+      currentLanguage === 'ja' && (
+        <>
+          <p>geeknees（川崎 真素実）です。<a href={CATAL_URL}>Catal</a>でCTO兼PMを務め、<a href={NENDWORKS_URL}>nendworks</a>ではソフトウェア開発とチームづくりをしています。Rubyをよく書きます。</p>
+          <p>このWeb日記は2015年から書いています。主な話題は、教育、AIとインターネット、仕事と組織、RubyKaigi、それに日々の暮らしです。</p>
+          <p>ほかの活動と、各サービスのアカウントは、geeknees.comにまとめています。</p>
+        </>
+      )
+    }
+    {
+      currentLanguage === 'en' && (
+        <>
+          <p>I’m Masumi Kawasaki, also known as geeknees. I’m CTO and PM at <a href={CATAL_URL}>Catal</a>, and I work on software and team development at <a href={NENDWORKS_URL}>nendworks</a>. I’m a Rubyist.</p>
+          <p>I’ve kept this web diary since 2015. I mostly write about education, AI and the internet, work and organizations, RubyKaigi, and everyday life.</p>
+          <p>My other projects and profiles are on geeknees.com.</p>
+        </>
+      )
+    }
+    {
+      currentLanguage === 'zh' && (
+        <>
+          <p>我是 geeknees（川崎 真素実）。在 <a href={CATAL_URL}>Catal</a> 担任 CTO 兼 PM，在 <a href={NENDWORKS_URL}>nendworks</a> 从事软件开发与团队建设。常用 Ruby。</p>
+          <p>这个网络日记从2015年写到现在，主要写教育、AI与互联网、工作与组织、RubyKaigi，还有日常生活。</p>
+          <p>其他项目和各平台账号都汇总在 geeknees.com。</p>
+        </>
+      )
+    }
+    <p class='text-4.5 font-bold'>
+      <a href={profileUrl} rel='me noopener'>{profileLabel}</a>
+    </p>
+  </article>
+</LayoutDefault>
+
+<style>
+  /* Heti justifies Chinese text, which stretches short lines before "geeknees.com" on phones. */
+  .about-page p {
+    text-align: start !important;
+  }
+</style>

@@ -84,7 +84,6 @@ assert.match(
   /<xhtml:link rel="alternate" hreflang="x-default" href="https:\/\/nikki\.geeknees\.com\/posts\/2026-03-05\/"\/>/
 )
 assert.match(sitemapXml, /<loc>https:\/\/nikki\.geeknees\.com\/<\/loc>/)
-assert.doesNotMatch(sitemapXml, /<loc>https:\/\/nikki\.geeknees\.com\/about\/<\/loc>/)
 assert.match(
   sitemapXml,
   /<loc>https:\/\/nikki\.geeknees\.com\/posts\/2026-03-05\/<\/loc>/
@@ -222,5 +221,86 @@ assert.match(llmsTxt, /https:\/\/nikki\.geeknees\.com\/en\/posts\/2026-03-05\//)
 assert.match(llmsTxt, /https:\/\/nikki\.geeknees\.com\/zh\/posts\/2026-03-05\//)
 assert.match(llmsFullTxt, /^# Web日記（web-nikki） — Full Content Index/m)
 assert.match(llmsFullTxt, /URL: https:\/\/nikki\.geeknees\.com\/posts\/2026-03-05\//)
+
+const aboutPages = [
+  {
+    path: '/about/',
+    title: '自己紹介 - Web日記（web-nikki）',
+    navLabel: '自己紹介',
+    body: /このWeb日記は2015年から書いています。/,
+    profileUrl: 'https://geeknees.com/ja/#about',
+    profileLabel: 'geeknees.comの自己紹介を見る'
+  },
+  {
+    path: '/en/about/',
+    title: 'About - Web Diary (web-nikki)',
+    navLabel: 'About',
+    body: /I’ve kept this web diary since 2015\./,
+    profileUrl: 'https://geeknees.com/#about',
+    profileLabel: 'See my profile on geeknees.com'
+  },
+  {
+    path: '/zh/about/',
+    title: '关于 - Web日记（web-nikki）',
+    navLabel: '关于',
+    body: /这个网络日记从2015年写到现在/,
+    profileUrl: 'https://geeknees.com/zh/#about',
+    profileLabel: '在 geeknees.com 查看我的自我介绍'
+  }
+]
+const aboutDescriptions = new Set<string>()
+
+for (const page of aboutPages) {
+  const html = readFileSync(join(cwd, 'dist', page.path, 'index.html'), 'utf8')
+  const canonicalUrl = `https://nikki.geeknees.com${page.path}`
+
+  assert.ok(html.includes(`<title>${page.title}</title>`), `${page.path} title is wrong`)
+  assert.ok(html.includes(`<link rel="canonical" href="${canonicalUrl}">`))
+  assert.match(html, /<meta name="robots" content="index, follow">/)
+  assert.match(html, /"@type":"BreadcrumbList"/)
+  assert.match(html, page.body)
+  assert.match(html, /href="https:\/\/catal\.jp\/company\/"/)
+  assert.match(html, /href="https:\/\/nendworks\.com\/"/)
+  assert.doesNotMatch(html, /data-pagefind-body/)
+
+  for (const [hreflang, path] of [
+    ['ja-jp', '/about/'],
+    ['en-us', '/en/about/'],
+    ['zh-cn', '/zh/about/'],
+    ['x-default', '/about/']
+  ]) {
+    assert.ok(
+      html.includes(
+        `rel="alternate" href="https://nikki.geeknees.com${path}" hreflang="${hreflang}"`
+      ),
+      `${page.path} is missing the ${hreflang} alternate`
+    )
+  }
+
+  const profileLinks = Array.from(
+    html.matchAll(/<a\b[^>]*href="https:\/\/geeknees\.com\/[^>]*>[^<]*<\/a>/g),
+    ([link]) => link
+  )
+  assert.equal(profileLinks.length, 1, `${page.path} must link to the profile exactly once`)
+  assert.ok(profileLinks[0].includes(`href="${page.profileUrl}"`))
+  assert.ok(profileLinks[0].includes('rel="me noopener"'))
+  assert.ok(profileLinks[0].includes(page.profileLabel))
+
+  const description = html.match(/<meta name="description" content="([^"]+)">/)?.[1]
+  assert.ok(description, `${page.path} description is missing`)
+  aboutDescriptions.add(description)
+
+  const primaryNav = html.match(/<ul[^>]*class="primary-nav[^"]*"[^>]*>([\s\S]*?)<\/ul>/)?.[1]
+  assert.ok(primaryNav, `${page.path} primary navigation is missing`)
+  const lastNavLink = Array.from(primaryNav.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)).at(-1)
+  assert.deepEqual(lastNavLink?.slice(1), [page.path, page.navLabel])
+
+  assert.ok(sitemapXml.includes(`<loc>${canonicalUrl}</loc>`), `${page.path} is not in the sitemap`)
+}
+assert.equal(aboutDescriptions.size, aboutPages.length, 'each language needs its own description')
+
+for (const html of [homepageHtml, articleHtml]) {
+  assert.match(html, /"sameAs":\[[^\]]*"https:\/\/geeknees\.com\/"[^\]]*\]/)
+}
 
 console.log('integration: build output SEO assertions passed')
